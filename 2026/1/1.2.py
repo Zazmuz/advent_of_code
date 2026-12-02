@@ -1,4 +1,4 @@
-with open("1a.txt") as f:
+with open("input.txt") as f:
     nums = [int(x.strip()) for x in f.readlines()]
 
 from collections import Counter
