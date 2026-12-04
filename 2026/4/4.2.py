@@ -1,12 +1,3 @@
-def check_validity(created, real):
-    valid = True
-    for i in range(len(real)):
-        if real[i] == '?': continue
-        if created[i % len(created)] != real[i]:
-            valid = False
-            break
-    return valid
-
 def deduplicate(s):
   n = len(s)
 
@@ -28,7 +19,6 @@ def solve(code):
             return len(forced)
     return len(code)
     
-
 
 with open('input.txt', 'r') as f:
     bar_code = ''.join([x.strip() for x in f.readlines()])
