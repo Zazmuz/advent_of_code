@@ -51,8 +51,6 @@ for l in lines:
         equations.append(([(conv(ITEM), 1), (conv(FROM), -1)], x, y))
 
 
-from z3 import Int, Solver
-
 m = len(table)
 A = [[0]*m for _ in equations]
 
