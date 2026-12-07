@@ -37,19 +37,11 @@ for l in lines:
     if 'is at' in l:
         ITEM, _, _, pos = l.split()
         x, y = map(int, pos.split(','))
-        #pos_conv(ITEM) = (x, y)
         equations.append(([(conv(ITEM), 1)], x, y))
-        #leaves.append(ITEM)
         continue
 
     if 'between' in l:
         ITEM, _, _, a, _, b = l.split()
-        #dep[ITEM].append(a)
-        #dep[ITEM].append(b)
-        #dep[a].append((ITEM, 'b'))
-        #dep[b].append((ITEM, 'b'))
-        #indeg[ITEM] += 2
-        #relative[ITEM].append(('b',(a, b)))
         equations.append(([(conv(a), 1), (conv(b), 1), (conv(ITEM), -2)], 0, 0))
         continue
 
@@ -57,11 +49,9 @@ for l in lines:
         ITEM, _, pos, _, FROM = l.split()
         x, y = map(int, pos.split(','))
         equations.append(([(conv(ITEM), 1), (conv(FROM), -1)], x, y))
-        #dep[ITEM].append((FROM, 'r'))
-        #dep[FROM].append((ITEM, 'r'))
-        #relative[ITEM].append(('r', (FROM, x, y)))
-        #relative[FROM].append(('r', (ITEM, -x, -y)))
 
+
+from z3 import Int, Solver
 
 m = len(table)
 A = [[0]*m for _ in equations]
