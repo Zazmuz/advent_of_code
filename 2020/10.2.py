@@ -1,5 +1,4 @@
 from sys import stdin
-from functools import cache
 nums = [int(x) for x in stdin.readlines()]
 nums.append(0)
 n = len(nums)
