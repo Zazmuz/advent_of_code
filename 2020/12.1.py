@@ -33,5 +33,4 @@ for a, amnt in instructions:
             heading %= 360
             x += Decimal(cos(radians(heading))) * amnt
             y += Decimal(sin(radians(heading))) * amnt
-    print(x, y, heading)
 print(MHdist(x, y))
